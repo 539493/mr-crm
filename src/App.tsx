@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import Dashboard from './components/Dashboard';
 import Users from './components/Users';
 import Tickets from './components/Tickets';
+import Applications from './components/Applications';
 import UserProfile from './components/UserProfile';
 import Analytics from './components/Analytics';
 
@@ -36,7 +37,7 @@ export type Ticket = {
   category: string;
 };
 
-type ViewType = 'dashboard' | 'users' | 'tickets' | 'analytics' | 'profile';
+type ViewType = 'dashboard' | 'users' | 'tickets' | 'applications' | 'analytics' | 'profile';
 
 function App() {
   const [currentView, setCurrentView] = useState<ViewType>('dashboard');
@@ -55,6 +56,8 @@ function App() {
         return <Users onViewProfile={handleViewProfile} />;
       case 'tickets':
         return <Tickets onViewProfile={handleViewProfile} />;
+      case 'applications':
+        return <Applications onViewProfile={handleViewProfile} />;
       case 'analytics':
         return <Analytics />;
       case 'profile':

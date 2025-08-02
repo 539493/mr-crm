@@ -1,7 +1,7 @@
 import React from 'react';
-import { LayoutDashboard, Users, Ticket, BarChart3, Settings, LogOut } from 'lucide-react';
+import { LayoutDashboard, Users, Ticket, MessageSquare, BarChart3, Settings, LogOut } from 'lucide-react';
 
-type ViewType = 'dashboard' | 'users' | 'tickets' | 'analytics' | 'profile';
+type ViewType = 'dashboard' | 'users' | 'tickets' | 'applications' | 'analytics' | 'profile';
 
 interface SidebarProps {
   currentView: ViewType;
@@ -13,6 +13,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange }) => {
     { id: 'dashboard', label: 'Дашборд', icon: LayoutDashboard },
     { id: 'users', label: 'Пользователи', icon: Users },
     { id: 'tickets', label: 'Тикеты', icon: Ticket },
+    { id: 'applications', label: 'Заявки', icon: MessageSquare },
     { id: 'analytics', label: 'Аналитика', icon: BarChart3 },
   ];
 
