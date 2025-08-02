@@ -3,6 +3,7 @@ import { Search, Filter, Plus, MoreVertical, Star, Calendar, Phone, MapPin } fro
 import { useUsers } from '../hooks/useUsers';
 import LoadingSpinner from './LoadingSpinner';
 import ErrorMessage from './ErrorMessage';
+import UserRegistrationModal from './UserRegistrationModal';
 
 interface UsersProps {
   onViewProfile: (userId: string) => void;
@@ -12,6 +13,7 @@ const Users: React.FC<UsersProps> = ({ onViewProfile }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState<'all' | 'tutor' | 'student'>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive' | 'suspended'>('all');
+  const [showRegistrationModal, setShowRegistrationModal] = useState(false);
 
   const { 
     users, 
@@ -48,6 +50,10 @@ const Users: React.FC<UsersProps> = ({ onViewProfile }) => {
     updateFilters({ page });
   };
 
+  const handleRegistrationSuccess = () => {
+    refetch();
+  };
+
   const getStatusBadge = (status: string) => {
     const styles = {
       active: 'bg-green-100 text-green-800',
@@ -70,7 +76,10 @@ const Users: React.FC<UsersProps> = ({ onViewProfile }) => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-gray-900">Пользователи</h1>
-        <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+        <button 
+          onClick={() => setShowRegistrationModal(true)}
+          className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        >
           <Plus className="w-4 h-4 mr-2" />
           Добавить пользователя
         </button>
@@ -289,8 +298,15 @@ const Users: React.FC<UsersProps> = ({ onViewProfile }) => {
             Следующая
           </button>
         </div>
-      </div>
+              </div>
       )}
+
+      {/* Модальное окно регистрации */}
+      <UserRegistrationModal
+        isOpen={showRegistrationModal}
+        onClose={() => setShowRegistrationModal(false)}
+        onSuccess={handleRegistrationSuccess}
+      />
     </div>
   );
 };

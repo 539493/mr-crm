@@ -32,7 +32,7 @@ export class UserService {
   }
 
   // Создать нового пользователя
-  static async createUser(userData: Omit<User, 'id'>): Promise<ApiResponse<User>> {
+  static async createUser(userData: Omit<User, 'id'> & { password?: string }): Promise<ApiResponse<User>> {
     return apiService.post<User>('/users', userData);
   }
 
